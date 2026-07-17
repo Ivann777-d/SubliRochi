@@ -1,0 +1,474 @@
+/* ===================================================
+   SUBLIROCHI - HOJA DE ESTILOS
+   Organizado por secciones para que sea fácil de explicar
+   =================================================== */
+
+/* ---- Fuentes ---- */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap');
+
+/* ---- Reset básico: saca márgenes/paddings por defecto del navegador ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---- Paleta de colores (variables reutilizables en todo el sitio) ---- */
+:root {
+  --white:  #ffffff;
+  --pink:   #ff4db8;
+  --blue:   #00cfff;
+  --dark:   #1a1a2e;
+  --gray:   #f3f4f8;
+  --muted:  #888;
+  --text:   #333;
+}
+
+/* ---- Estilos generales del sitio ---- */
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; background: var(--white); color: var(--text); }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+
+/* ===================================================
+   1. BARRA DE NAVEGACIÓN (NAV)
+   =================================================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 2px solid var(--pink);
+  backdrop-filter: blur(6px);
+}
+
+.nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-logo img { height: 46px; width: auto; border-radius: 8px; }
+
+.nav-links { list-style: none; display: flex; gap: 0.25rem; }
+
+.nav-links a {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: var(--pink);
+  color: var(--white);
+}
+
+.nav-links a.btn-nav { background: var(--blue); color: var(--dark); }
+.nav-links a.btn-nav:hover { background: var(--pink); color: var(--white); }
+
+
+/* ===================================================
+   2. HERO (sección principal de inicio)
+   =================================================== */
+.hero {
+  min-height: 100vh;
+  padding-top: 64px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #fff 60%, #e8faff 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Círculos decorativos detrás del contenido */
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 77, 184, 0.15) 0%, transparent 70%);
+  top: -80px; right: -60px;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 207, 255, 0.12) 0%, transparent 70%);
+  bottom: 40px; left: -60px;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 4rem 1.5rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--pink);
+  background: rgba(255, 77, 184, 0.1);
+  border: 1px solid rgba(255, 77, 184, 0.3);
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.2;
+  color: var(--dark);
+  margin-bottom: 1rem;
+}
+
+.hero-title .accent-pink { color: var(--pink); }
+.hero-title .accent-blue { color: var(--blue); }
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 2rem;
+  max-width: 420px;
+}
+
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-pink {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 12px 28px;
+  background: var(--pink);
+  color: var(--white);
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-pink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 77, 184, 0.35);
+}
+
+.btn-outline-blue {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 11px 28px;
+  background: transparent;
+  color: var(--blue);
+  border: 2px solid var(--blue);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-outline-blue:hover { background: var(--blue); color: var(--dark); }
+
+.hero-image { display: flex; justify-content: center; align-items: center; }
+
+.hero-image img {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0, 207, 255, 0.18);
+}
+
+
+/* ===================================================
+   3. SECCIÓN SERVICIOS (tarjetas)
+   =================================================== */
+.section-servicios { padding: 80px 0; background: var(--gray); }
+
+.section-header { text-align: center; margin-bottom: 3rem; }
+
+.section-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.section-eyebrow.blue { color: var(--blue); }
+.section-eyebrow.pink { color: var(--pink); }
+
+.section-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 2rem;
+  color: var(--dark);
+  margin-top: 0.5rem;
+}
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.srv-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.srv-card:hover {
+  border-color: var(--pink);
+  transform: translateY(-4px);
+}
+
+.srv-icon { font-size: 2.2rem; margin-bottom: 0.75rem; }
+.srv-title { font-weight: 800; font-size: 1rem; color: var(--dark); margin-bottom: 0.4rem; }
+.srv-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+
+/* ===================================================
+   4. SECCIÓN PRODUCTOS (galería de fotos)
+   =================================================== */
+.section-productos { padding: 80px 0; background: var(--white); }
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.producto-item { border-radius: 14px; overflow: hidden; aspect-ratio: 1; }
+.producto-item img { width: 100%; height: 100%; object-fit: cover; }
+
+
+/* ===================================================
+   5. SECCIÓN NOSOTROS (mapa + texto + estadísticas)
+   =================================================== */
+.section-nosotros {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #fff 50%, #e8faff 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.nosotros-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.mapa-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 280px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.mapa-wrap iframe { width: 100%; height: 280px; border: 0; display: block; }
+
+.nosotros-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.9rem;
+  color: var(--dark);
+  margin: 0.5rem 0 1rem;
+}
+
+.nosotros-text {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+.stat-item { text-align: center; }
+
+.stat-num { font-family: 'Pacifico', cursive; font-size: 1.8rem; }
+.stat-num.pink { color: var(--pink); }
+.stat-num.blue { color: var(--blue); }
+
+.stat-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+
+/* ===================================================
+   6. SECCIÓN CONTACTO
+   =================================================== */
+.section-contacto { padding: 80px 0; background: var(--dark); text-align: center; }
+
+.contacto-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 2rem;
+  color: var(--white);
+  margin: 0.5rem 0 0.75rem;
+}
+
+.contacto-desc { font-size: 0.95rem; color: rgba(255, 255, 255, 0.5); margin-bottom: 2.5rem; }
+
+.contacto-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.contacto-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 12px 24px;
+  border-radius: 30px;
+  transition: background 0.2s;
+}
+
+.contacto-link.neutral {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.contacto-link.pink {
+  background: rgba(255, 77, 184, 0.15);
+  border: 1px solid rgba(255, 77, 184, 0.3);
+  color: var(--pink);
+}
+
+.contacto-info {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.info-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.35rem;
+}
+.info-label.blue { color: var(--blue); }
+.info-label.pink { color: var(--pink); }
+
+.info-value { font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); }
+
+
+/* ===================================================
+   7. FOOTER (pie de página)
+   =================================================== */
+footer {
+  background: #0f0f1a;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer-text { font-size: 0.82rem; color: rgba(255, 255, 255, 0.3); }
+.footer-brand { font-family: 'Pacifico', cursive; font-size: 0.9rem; color: var(--pink); }
+
+
+
+/* ===================================================
+   8. BANNER DE PÁGINAS INTERNAS
+   (encabezado simple que usan servicios.html, productos.html,
+   acercade.html y contacto.html en vez del hero completo)
+   =================================================== */
+.page-banner {
+  padding: 140px 0 60px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff 60%, #e8faff 100%);
+}
+
+.page-banner-title {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--dark);
+  margin-top: 0.5rem;
+}
+
+.page-banner-desc {
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0.75rem auto 0;
+  line-height: 1.7;
+}
+
+
+/* ===================================================
+   9. MISIÓN Y VISIÓN
+   =================================================== */
+.mv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.mv-card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 2.25rem 2rem;
+  border: 2px solid transparent;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.mv-card:hover { transform: translateY(-4px); }
+.mv-card.mv-mision:hover { border-color: var(--pink); }
+.mv-card.mv-vision:hover { border-color: var(--blue); }
+
+.mv-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+.mv-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.4rem;
+  color: var(--dark);
+  margin-bottom: 0.75rem;
+}
+
+.mv-text {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
